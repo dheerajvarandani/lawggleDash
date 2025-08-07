@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lawggle Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"  crossorigin="anonymous" referrerpolicy="no-referrer"/>
+<style>
+:root{--bg-color:#0b0d17;--card-bg:rgba(17,24,39,.82);--neon-blue:#00e0ff;--neon-purple:#a600ff;--text:#e5e7ef;--radius:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg-color);color:var(--text);display:flex;min-height:100vh}
+.sidebar{width:230px;background:linear-gradient(160deg,rgba(0,224,255,.14),rgba(166,0,255,.06));padding:24px 16px;border-right:1px solid rgba(0,224,255,.12);box-shadow:inset 0 0 12px var(--neon-blue)}
+.logo{font-size:28px;font-weight:800;color:var(--neon-blue);margin-bottom:44px;display:flex;align-items:center;gap:8px}
+.nav{display:flex;flex-direction:column;gap:18px}
+.nav a{display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:var(--radius);text-decoration:none;color:var(--text);font-size:15px;opacity:0;transform:translateX(-20px);transition:opacity .4s ease,transform .4s ease}
+.nav a.show{opacity:1;transform:none}
+.nav a:hover{background:rgba(0,224,255,.12);box-shadow:0 0 8px var(--neon-blue)}
+.nav i{width:18px;text-align:center}
+.main{flex:1;padding:32px;display:flex;flex-direction:column;gap:28px}
+.topbar{display:flex;justify-content:space-between;align-items:center}
+.search{position:relative;width:260px}
+.search input{width:100%;padding:10px 38px 10px 14px;border:none;border-radius:var(--radius);background:var(--card-bg);color:var(--text);outline:none;box-shadow:0 0 8px var(--neon-purple)}
+.search i{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--neon-blue)}
+.cards{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--card-bg);backdrop-filter:blur(6px);border-radius:var(--radius);padding:24px;box-shadow:0 0 12px rgb(0, 225, 255),0 0 24px rgba(166,0,255,.18)}
+.card.welcome{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:24px;background-image: url('./bg.png');}
+.welcome h1{font-size:65px;font-weight:800;line-height:1.2;filter:drop-shadow(0 0 8px var(--neon-blue))}
+.btn{display:inline-block;margin-top:14px;padding:10px 26px;background:none;border:1px solid var(--neon-blue);border-radius:var(--radius);color:var(--neon-blue);font-weight:600;cursor:pointer;transition:background .2s ease;text-decoration:none}
+.btn:hover{background:var(--neon-blue);color:#001;box-shadow:0 0 8px var(--neon-blue)}
+.mascot{width:300px;;object-fit:contain;filter:drop-shadow(0 0 8px var(--neon-blue))}
+.pills{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.pill{display:flex;align-items:center;gap:6px;padding:6px 16px;border-radius:9999px;font-size:14px;font-weight:600;border:none;cursor:pointer;color:#000}
+.pill.yellow{background:#ffce44;box-shadow:0 0 8px #ffce44}.pill.green{background:#00e676;box-shadow:0 0 8px #00e676}.pill.red{background:#ff4d4d;box-shadow:0 0 8px #ff4d4d}
+.strength-bar{width:100%;height:14px;background:#222;border-radius:9999px;overflow:hidden}
+.strength-fill{width:0%;height:100%;background:linear-gradient(90deg,var(--neon-purple),var(--neon-blue));box-shadow:0 0 10px var(--neon-blue);transition:width 1.2s ease-out}
+.gauge{width:100%;max-width:260px;margin:0 auto}
+.gauge svg{width:100%;display:block}
+.needle{transition:transform 1.2s ease-out;transform-origin:100px 100px;transform:rotate(-90deg)}
+.message-list{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.msg-item{display:flex;align-items:center;gap:10px}.msg-item i{color:var(--neon-blue)}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+<div class="logo"><!--i class="fas fa-balance-scale"></i--> lawggle</div>
+<nav class="nav">
+<a href="#" class="nav-item"><i class="fas fa-th-large"></i>Dashboard</a>
+<a href="#" class="nav-item"><i class="far fa-calendar-alt"></i>My Calendar</a>
+<a href="#" class="nav-item"><i class="far fa-envelope"></i>My Messages</a>
+<a href="#" class="nav-item"><i class="far fa-user"></i>Profile</a>
+<a href="#" class="nav-item"><i class="fas fa-cog"></i>Settings</a>
+<a href="#" class="nav-item"><i class="fas fa-pen"></i>Write a blaws</a>
+<a href="#" class="nav-item"><i class="fas fa-user-friends"></i>My Matches</a>
+<a href="#" class="nav-item"><i class="fas fa-trophy"></i>Leaderboard</a>
+<a href="#" class="nav-item"><i class="fas fa-chart-line"></i>Analytics</a>
+<a href="#" class="nav-item"><i class="far fa-eye"></i>Views</a>
+</nav>
+</aside>
+<main class="main">
+<div class="topbar"><div></div>
+<div class="search"><input type="text" placeholder="Search"><i class="fas fa-search"></i></div></div>
+<div class="cards">
+<div class="card welcome"><div><h1>Welcome back,<br>John!</h1><a href="#" class="btn">Go to inbox</a></div><img src="./matchbotComplete.png" class="mascot" alt="Mascot"></div>
+<div class="card"><h3 style="margin-bottom:18px;display:flex;align-items:center;gap:10px"><i class="fas fa-users"></i> Client Matches</h3>
+<div class="pills"><button class="pill yellow"><i class="far fa-clock"></i> Pending</button><button class="pill green"><i class="far fa-check-circle"></i> Accepted</button><button class="pill red"><i class="far fa-times-circle"></i> Deny</button></div>
+<h4 style="margin-bottom:8px;display:flex;align-items:center;gap:8px"><i class="fas fa-signal"></i> Profile Strength Score</h4>
+<div class="strength-bar"><div class="strength-fill"></div></div></div>
+<div class="card"><h3 style="margin-bottom:16px;display:flex;align-items:center;gap:10px"><i class="far fa-envelope"></i> Messages</h3>
+<div class="message-list"><div class="msg-item"><i class="fas fa-circle"></i><span class="msg-text">2 new client inquiries</span></div><div class="msg-item"><i class="fas fa-circle"></i><span class="msg-text">Consultation with Anna at 3 PM</span></div></div></div>
+<div class="card"><h3 style="margin-bottom:18px;display:flex;align-items:center;gap:10px"><i class="fas fa-tachometer-alt"></i> Profile Strength</h3>
+<div class="gauge"><svg viewBox="0 0 200 120"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#a600ff"/><stop offset="100%" stop-color="#00e0ff"/></linearGradient></defs>
+<path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#1f2937" stroke-width="18"/>
+<path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="url(#grad)" stroke-width="18" stroke-dasharray="251" stroke-dashoffset="125" stroke-linecap="round"/>
+<line id="needle" x1="100" y1="100" x2="100" y2="30" stroke="var(--neon-blue)" stroke-width="4" stroke-linecap="round" class="needle"/>
+</svg><p style="text-align:center;margin-top:12px">Score: 52%</p></div></div>
+</div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const navItems=document.querySelectorAll('.nav-item');
+ const strengthFill=document.querySelector('.strength-fill');
+ const needle=document.getElementById('needle');
+
+ /*
+ document.addEventListener('keydown',e=>{
+  if(e.key==='a'||e.key==='A'){
+    navItems.forEach((item,i)=>setTimeout(()=>item.classList.add('show'),i*100));
+  }
+  if(e.key==='s'||e.key==='S'){
+    strengthFill.style.width='52%';
+  }
+  if(e.key==='d'||e.key==='D'){
+    const angle=-90+180*0.52;
+    needle.style.transform=`rotate(${angle}deg)`;
+  }
+ });*/
+
+ setTimeout(()=>{
+  navItems.forEach((item,i)=>setTimeout(()=>item.classList.add('show'),i*100));
+  strengthFill.style.width='52%';
+  const angle=-90+180*0.52;
+  needle.style.transform=`rotate(${angle}deg)`;
+ },500);
+});
+</script>
+</body>
+</html>
